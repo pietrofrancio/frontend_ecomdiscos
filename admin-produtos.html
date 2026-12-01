@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro de Produtos - Disco Clube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header id="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Cadastro de Produtos</h1>
+                <p class="subtitulo">Área do administrador: discos, CDs e álbuns da loja.</p>
+            </div>
+        </div>
+
+        <div class="duas-colunas-admin">
+            <div>
+                <section class="painel">
+                    <h2 id="tituloFormProduto">Novo produto</h2>
+                    <div id="mensagemProduto" class="oculto"></div>
+                    <form class="formulario" id="formProduto" novalidate>
+                        <div class="campo">
+                            <label for="produtoCategoria">Categoria</label>
+                            <select id="produtoCategoria"><option value="">Selecione a categoria</option></select>
+                        </div>
+                        <div class="campo">
+                            <label for="produtoNome">Nome</label>
+                            <input type="text" id="produtoNome" maxlength="100" placeholder="Ex: Abbey Road - The Beatles">
+                        </div>
+                        <div class="campo">
+                            <label for="produtoDescricao">Descrição</label>
+                            <textarea id="produtoDescricao"></textarea>
+                        </div>
+                        <div class="campo">
+                            <label for="produtoPreco">Preço (R$)</label>
+                            <input type="number" id="produtoPreco" step="0.01" min="0.01">
+                        </div>
+                        <div class="campo">
+                            <label for="produtoImagem">URL da capa</label>
+                            <input type="url" id="produtoImagem" maxlength="255" placeholder="https://...">
+                        </div>
+                        <div class="linha-campos" id="camposEstoqueInicial">
+                            <div class="campo">
+                                <label for="produtoQuantidade">Estoque inicial</label>
+                                <input type="number" id="produtoQuantidade" min="0" step="1" placeholder="0">
+                            </div>
+                            <div class="campo">
+                                <label for="produtoMinimo">Estoque mínimo</label>
+                                <input type="number" id="produtoMinimo" min="0" step="1" placeholder="0">
+                            </div>
+                        </div>
+                        <label class="campo-marcar oculto" id="areaAtivo">
+                            <input type="checkbox" id="produtoAtivo" checked> Produto ativo (aparece no catálogo)
+                        </label>
+                        <button type="submit" class="botao" id="botaoSalvarProduto">Cadastrar produto</button>
+                        <button type="button" class="botao botao-contorno oculto" id="botaoCancelarEdicao">Cancelar edição</button>
+                    </form>
+                </section>
+
+                <section class="painel">
+                    <h2>Categorias</h2>
+                    <div id="mensagemCategoria" class="oculto"></div>
+                    <form class="formulario" id="formCategoria" novalidate>
+                        <div class="campo">
+                            <label for="catNome">Nome</label>
+                            <input type="text" id="catNome" maxlength="50">
+                        </div>
+                        <div class="campo">
+                            <label for="catDescricao">Descrição (opcional)</label>
+                            <input type="text" id="catDescricao">
+                        </div>
+                        <button type="submit" class="botao">Adicionar categoria</button>
+                    </form>
+                    <div id="listaCategorias" style="margin-top: 20px"></div>
+                </section>
+            </div>
+
+            <div>
+                <section class="painel">
+                    <h2>Importar da API (MusicBrainz)</h2>
+                    <p class="texto-pequeno" style="margin-bottom: 16px">Pesquise por artista e/ou título, marque os álbuns que quer vender e importe todos de uma vez, com capa, artista e ano.</p>
+                    <div id="mensagemMb" class="oculto"></div>
+                    <form class="linha-campos" id="formMusicBrainz" novalidate>
+                        <div class="campo">
+                            <label for="mbTitulo">Título do álbum</label>
+                            <input type="text" id="mbTitulo" placeholder="Ex: Abbey Road">
+                        </div>
+                        <div class="campo">
+                            <label for="mbArtista">Artista</label>
+                            <input type="text" id="mbArtista" placeholder="Ex: The Beatles">
+                        </div>
+                        <div class="campo">
+                            <label for="mbLimite">Resultados</label>
+                            <select id="mbLimite">
+                                <option value="10">10 álbuns</option>
+                                <option value="25">25 álbuns</option>
+                                <option value="50">50 álbuns</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label aria-hidden="true">&nbsp;</label>
+                            <button type="submit" class="botao" id="botaoBuscarMb">Buscar</button>
+                        </div>
+                    </form>
+
+                    <div id="barraLote" class="barra-lote oculto">
+                        <h3>Importar os álbuns marcados</h3>
+                        <div class="linha-campos">
+                            <div class="campo">
+                                <label for="loteCategoria">Categoria</label>
+                                <select id="loteCategoria"></select>
+                            </div>
+                            <div class="campo">
+                                <label for="lotePreco">Preço padrão (R$)</label>
+                                <input type="number" id="lotePreco" step="0.01" min="0.01">
+                            </div>
+                            <div class="campo">
+                                <label for="loteQuantidade">Estoque de cada um</label>
+                                <input type="number" id="loteQuantidade" min="0" step="1" placeholder="0">
+                            </div>
+                        </div>
+                        <p class="texto-pequeno">O preço padrão vale para todos os marcados. Para um álbum específico, digite o preço na linha dele.</p>
+                        <label class="campo-marcar"><input type="checkbox" id="marcarTodos"> Selecionar todos</label>
+                        <div class="acoes-linha">
+                            <button type="button" class="botao" id="botaoImportarLote">Importar selecionados (0)</button>
+                            <button type="button" class="botao botao-contorno oculto" id="botaoCancelarLote">Parar</button>
+                        </div>
+                        <div id="progressoLote" class="oculto">
+                            <p class="texto-pequeno" id="textoProgresso"></p>
+                            <div class="barra-progresso"><div id="preenchimentoProgresso"></div></div>
+                        </div>
+                        <div id="resumoLote" class="oculto"></div>
+                    </div>
+
+                    <div id="listaAlbuns"></div>
+                </section>
+
+                <section style="margin-top: 24px">
+                    <div class="secao-titulo">
+                        <h2>Produtos cadastrados</h2>
+                        <div class="alternar-visao" role="group" aria-label="Forma de exibição">
+                            <button type="button" id="botaoVisaoCards" class="ativo">Cards</button>
+                            <button type="button" id="botaoVisaoTabela">Tabela</button>
+                        </div>
+                    </div>
+                    <div class="campo" style="margin-bottom: 16px">
+                        <label for="buscaProduto">Filtrar por nome</label>
+                        <input type="search" id="buscaProduto" placeholder="Digite para filtrar" autocomplete="off">
+                    </div>
+                    <div id="listaProdutos"><p class="carregando">Carregando produtos...</p></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sessao.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/validacoes.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/pagina-admin-produtos.js"></script>
+</body>
+</html>

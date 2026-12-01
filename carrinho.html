@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrinho - Disco Clube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header id="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="titulo-pagina"><h1>Carrinho</h1></div>
+
+        <div id="mensagemPagina" class="oculto"></div>
+
+        <div id="carrinhoVazio" class="painel texto-centro oculto">
+            <h2>Seu carrinho está vazio</h2>
+            <p style="margin: 12px 0 20px">Adicione discos, CDs e álbuns para começar.</p>
+            <a class="botao" href="vendas.html">Ir às compras</a>
+        </div>
+
+        <div class="duas-colunas oculto" id="areaCarrinho">
+            <div>
+                <div id="listaCarrinho"></div>
+
+                <section class="painel oculto" id="painelEntrega" style="margin-top: 24px">
+                    <h2>Endereço de entrega</h2>
+                    <div class="formulario">
+                        <div class="linha-campos">
+                            <div class="campo">
+                                <label for="campoCep">CEP</label>
+                                <input type="text" id="campoCep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code">
+                                <small class="campo-aviso" id="avisoCep"></small>
+                            </div>
+                            <div class="campo">
+                                <label for="campoNumero">Número</label>
+                                <input type="text" id="campoNumero" maxlength="12" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="campo">
+                            <label for="campoLogradouro">Rua</label>
+                            <input type="text" id="campoLogradouro" readonly>
+                        </div>
+                        <div class="linha-campos">
+                            <div class="campo">
+                                <label for="campoBairro">Bairro</label>
+                                <input type="text" id="campoBairro" readonly>
+                            </div>
+                            <div class="campo">
+                                <label for="campoCidade">Cidade</label>
+                                <input type="text" id="campoCidade" readonly>
+                            </div>
+                            <div class="campo">
+                                <label for="campoUf">UF</label>
+                                <input type="text" id="campoUf" readonly>
+                            </div>
+                        </div>
+                        <div class="campo">
+                            <label for="campoComplemento">Complemento (opcional)</label>
+                            <input type="text" id="campoComplemento" maxlength="100">
+                        </div>
+                        <div id="mensagemEntrega" class="oculto"></div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="coluna-fixa">
+                <div class="painel painel-escuro">
+                    <h2>Resumo</h2>
+                    <div class="totais">
+                        <div><span>Itens</span><span id="resumoQuantidade">0</span></div>
+                        <div><span>Subtotal</span><span id="resumoSubtotal">R$ 0,00</span></div>
+                    </div>
+                    <p class="texto-pequeno" style="margin-bottom: 16px">Desconto e frete são calculados pelo sistema ao finalizar o pedido.</p>
+                    <div id="areaFinalizar"></div>
+                </div>
+            </aside>
+        </div>
+
+        <div id="areaConfirmacao" class="oculto"></div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sessao.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/validacoes.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/pagina-carrinho.js"></script>
+</body>
+</html>

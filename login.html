@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar - Disco Clube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header id="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="painel painel-estreito">
+            <h1 style="margin-bottom: 20px">Entrar</h1>
+            <div id="mensagemFormulario" class="oculto"></div>
+            <form class="formulario" id="formLogin" novalidate>
+                <div class="campo">
+                    <label for="campoEmail">E-mail</label>
+                    <input type="email" id="campoEmail" autocomplete="email">
+                </div>
+                <div class="campo">
+                    <label for="campoSenha">Senha</label>
+                    <input type="password" id="campoSenha" autocomplete="current-password">
+                </div>
+                <button type="submit" class="botao botao-bloco" id="botaoEntrar">Entrar</button>
+            </form>
+            <p class="texto-centro texto-pequeno" style="margin-top: 20px">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+        </div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sessao.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/validacoes.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/pagina-login.js"></script>
+</body>
+</html>

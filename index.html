@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Início - Disco Clube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header id="cabecalho"></header>
+
+    <main>
+        <section class="banner" aria-label="Destaques da loja">
+            <div class="banner-slide ativo">
+                <div>
+                    <h1 class="banner-titulo">Todo som<br>em um só lugar</h1>
+                    <p>Discos de vinil, CDs e álbuns musicais para a sua coleção.</p>
+                    <a class="botao" href="vendas.html">Ver catálogo</a>
+                </div>
+                <div class="banner-disco" aria-hidden="true"></div>
+            </div>
+            <div class="banner-slide">
+                <div>
+                    <h2 class="banner-titulo">Do vinil<br>ao CD</h2>
+                    <p>Clássicos e lançamentos, com capa, artista e ano direto do MusicBrainz.</p>
+                    <a class="botao" href="vendas.html">Explorar</a>
+                </div>
+                <div class="banner-disco" aria-hidden="true"></div>
+            </div>
+            <div class="banner-slide">
+                <div>
+                    <h2 class="banner-titulo">Monte sua<br>coleção</h2>
+                    <p>Crie sua conta, escolha os álbuns e acompanhe a entrega.</p>
+                    <a class="botao" href="cadastro.html">Criar conta</a>
+                </div>
+                <div class="banner-disco" aria-hidden="true"></div>
+            </div>
+            <div class="banner-pontos" id="bannerPontos"></div>
+        </section>
+
+        <div class="conteudo">
+            <section>
+                <div class="secao-titulo"><h2>Categorias</h2></div>
+                <div class="grade-categorias" id="gradeCategorias"><p class="carregando">Carregando...</p></div>
+            </section>
+
+            <section class="secao">
+                <div class="secao-titulo">
+                    <h2>Em destaque</h2>
+                    <a class="botao botao-contorno" href="vendas.html">Ver todos</a>
+                </div>
+                <div class="grade-produtos" id="gradeDestaques"><p class="carregando">Carregando...</p></div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sessao.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/validacoes.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/pagina-index.js"></script>
+</body>
+</html>

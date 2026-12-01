@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movimentação de Vendas - Disco Clube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header id="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Movimentação de Vendas</h1>
+                <p class="subtitulo">Escolha discos, CDs e álbuns e adicione ao carrinho. Produto sem estoque não pode ser vendido.</p>
+            </div>
+            <span class="texto-pequeno" id="contadorResultados"></span>
+        </div>
+
+        <form class="barra-filtros" id="formBusca">
+            <div class="campo">
+                <label for="campoBusca">Buscar por nome</label>
+                <input type="search" id="campoBusca" placeholder="Ex: Abbey Road" autocomplete="off">
+            </div>
+            <div class="campo">
+                <label for="filtroCategoria">Categoria</label>
+                <select id="filtroCategoria"><option value="">Todas as categorias</option></select>
+            </div>
+            <div class="campo">
+                <label aria-hidden="true">&nbsp;</label>
+                <button type="button" class="botao botao-contorno" id="botaoLimpar">Limpar</button>
+            </div>
+        </form>
+
+        <div class="grade-produtos" id="gradeProdutos"><p class="carregando">Carregando discos...</p></div>
+    </main>
+
+    <div class="barra-carrinho oculto" id="barraCarrinho">
+        <span id="resumoCarrinho"></span>
+        <a class="botao" href="carrinho.html">Ver carrinho</a>
+    </div>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sessao.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/validacoes.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/pagina-vendas.js"></script>
+</body>
+</html>

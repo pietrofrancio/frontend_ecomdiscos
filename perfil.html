@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu perfil - Disco Clube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header id="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="titulo-pagina">
+            <h1>Meu perfil</h1>
+            <span class="selo selo-cheio" id="tipoUsuario"></span>
+        </div>
+
+        <div class="painel">
+            <h2>Dados cadastrais</h2>
+            <div id="mensagemPerfil" class="oculto"></div>
+            <form class="formulario" id="formPerfil" novalidate>
+                <div class="campo">
+                    <label for="campoNome">Nome completo</label>
+                    <input type="text" id="campoNome" maxlength="80">
+                </div>
+                <div class="linha-campos">
+                    <div class="campo">
+                        <label for="campoEmail">E-mail</label>
+                        <input type="email" id="campoEmail" maxlength="100">
+                    </div>
+                    <div class="campo">
+                        <label for="campoTelefone">Telefone</label>
+                        <input type="tel" id="campoTelefone" inputmode="numeric">
+                    </div>
+                </div>
+                <div class="linha-campos">
+                    <div class="campo">
+                        <label for="campoCpf">CPF</label>
+                        <input type="text" id="campoCpf" inputmode="numeric" maxlength="14">
+                        <small class="campo-aviso" id="avisoCpf"></small>
+                    </div>
+                    <div class="campo">
+                        <label for="campoIdentidade">Identidade (opcional)</label>
+                        <input type="text" id="campoIdentidade" maxlength="20">
+                    </div>
+                </div>
+                <button type="submit" class="botao" id="botaoSalvarPerfil">Salvar alterações</button>
+            </form>
+        </div>
+
+        <div class="painel">
+            <h2>Alterar senha</h2>
+            <div id="mensagemSenha" class="oculto"></div>
+            <form class="formulario" id="formSenha" novalidate>
+                <div class="linha-campos">
+                    <div class="campo">
+                        <label for="campoNovaSenha">Nova senha</label>
+                        <input type="password" id="campoNovaSenha" autocomplete="new-password">
+                    </div>
+                    <div class="campo">
+                        <label for="campoConfirmarNovaSenha">Confirmar nova senha</label>
+                        <input type="password" id="campoConfirmarNovaSenha" autocomplete="new-password">
+                    </div>
+                </div>
+                <button type="submit" class="botao" id="botaoSalvarSenha">Alterar senha</button>
+            </form>
+        </div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sessao.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/validacoes.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/pagina-perfil.js"></script>
+</body>
+</html>

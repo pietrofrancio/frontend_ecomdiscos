@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos - Disco Clube</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header id="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="titulo-pagina">
+            <div>
+                <h1>Pedidos</h1>
+                <p class="subtitulo">Acompanhe as vendas e atualize o status do pedido e da entrega.</p>
+            </div>
+            <div class="campo" style="min-width: 220px">
+                <label for="filtroStatus">Filtrar por status</label>
+                <select id="filtroStatus">
+                    <option value="">Todos</option>
+                    <option value="PENDENTE_PAGAMENTO">Pendente de pagamento</option>
+                    <option value="PAGO">Pago</option>
+                    <option value="ENVIADO">Enviado</option>
+                    <option value="ENTREGUE">Entregue</option>
+                    <option value="CANCELADO">Cancelado</option>
+                </select>
+            </div>
+        </div>
+        <div id="listaPedidosAdmin"><p class="carregando">Carregando pedidos...</p></div>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/sessao.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/validacoes.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/pagina-admin-pedidos.js"></script>
+</body>
+</html>
